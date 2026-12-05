@@ -1,15 +1,10 @@
-import { defineConfig } from "vitest/config"
-import path from "path"
+/// <reference types="vitest/config" />
+import { getViteConfig } from "astro/config";
 
-export default defineConfig({
+export default getViteConfig({
   test: {
     environment: "jsdom",
-    setupFiles: ["./lib/test-setup.tsx"],
-    include: ["**/*.test.{ts,tsx}"],
+    setupFiles: ["./src/test/setup.ts"],
+    include: ["src/**/*.test.ts"],
   },
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "."),
-    },
-  },
-})
+});

@@ -1,0 +1,284 @@
+---
+import { Picture } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import Footer from "@/components/Footer.astro";
+import { FEATURED, PROJECTS, type FeaturedProject } from "@/data/site";
+import { bySlug } from "@/lib/slug";
+
+export function getStaticPaths() {
+  return FEATURED.map((meta) => {
+    const project = bySlug(PROJECTS, meta.slug);
+    if (!project) throw new Error(`No project matches featured entry ${meta.name}`);
+    return { params: { slug: meta.slug }, props: { project, meta } };
+  });
+}
+
+interface Props {
+  project: (typeof PROJECTS)[number];
+  meta: FeaturedProject;
+}
+
+const { project, meta } = Astro.props;
+---
+
+<Layout title={`${project.name} • Fayakun`} description={project.description}>
+  <Nav />
+
+  <main id="main-content" class="work">
+    <div class="work-inner">
+      <a href="/#work" class="work-back-top">← Back to the doors</a>
+
+      <article class="work-card" transition:name={`door-${meta.slug}`}>
+        <div class="work-copy">
+          <p class="work-eyebrow">Website build</p>
+          <h1 class="work-title">{project.name}</h1>
+          <p class="work-sub">{meta.tagline}</p>
+          <p class="work-desc">{project.description}</p>
+
+          <ul class="work-tags">
+            {project.tags.map((tag) => <li>{tag}</li>)}
+          </ul>
+
+          <p class="work-note">• Screen recording of the build</p>
+
+          <div class="work-links">
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--night"
+            >
+              Live site <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--night"
+            >
+              Source <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <p class="work-meta">
+            <span>{meta.role}</span>
+            <span aria-hidden="true">/</span>
+            <span>{meta.year}</span>
+          </p>
+        </div>
+
+        <div class="work-mock">
+          <div class="monitor">
+            <div class="monitor-screen">
+              <Picture
+                src={project.image}
+                alt={`${project.name} screenshot`}
+                formats={["avif", "webp"]}
+                fallbackFormat="jpeg"
+                widths={[480, 720, 960]}
+                sizes="(max-width: 860px) 88vw, 46vw"
+                class="monitor-img"
+              />
+            </div>
+            <div class="monitor-chin">
+              <span class="monitor-dot" aria-hidden="true"></span>
+            </div>
+            <div class="monitor-neck" aria-hidden="true"></div>
+            <div class="monitor-stand" aria-hidden="true"></div>
+          </div>
+        </div>
+      </article>
+
+      <a href="/#work" class="btn btn--night work-back" data-magnetic>← Back to the doors</a>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .work {
+    background: var(--night);
+    color: var(--chalk);
+    padding: 9rem 2.5rem 6rem;
+    min-height: 100svh;
+  }
+
+  .work-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .work-back-top {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--chalk-soft);
+    transition: color var(--dur-fast) var(--ease);
+  }
+
+  .work-back-top:hover {
+    color: var(--brass);
+  }
+
+  .work-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    padding: clamp(1.75rem, 4vw, 3.5rem);
+    background: var(--night-2);
+    border: 1px solid var(--rule-dark);
+    border-radius: 28px;
+  }
+
+  .work-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 1.25rem;
+  }
+
+  .work-title {
+    font-size: var(--fs-h2);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .work-sub {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--chalk-soft);
+    margin-bottom: 1.5rem;
+  }
+
+  .work-desc {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--chalk-soft);
+    margin-bottom: 1.75rem;
+  }
+
+  .work-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .work-tags li {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--rule-dark);
+    border-radius: 99px;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--chalk-soft);
+  }
+
+  .work-note {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--chalk-soft);
+    margin-bottom: 1rem;
+  }
+
+  .work-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .work-meta {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--chalk-soft);
+  }
+
+  .monitor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .monitor-screen {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    padding: 12px;
+    background: var(--night);
+    border: 1px solid var(--rule-dark);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .monitor-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  .monitor-chin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 18px;
+    background: #1c1f1a;
+    border-radius: 0 0 6px 6px;
+  }
+
+  .monitor-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--brass);
+    opacity: 0.6;
+  }
+
+  .monitor-neck {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(180deg, #2a2e26, #171a15);
+  }
+
+  .monitor-stand {
+    width: 120px;
+    height: 8px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, #3a3f34, #1c1f1a);
+  }
+
+  .work-back {
+    align-self: flex-start;
+  }
+
+  @media (max-width: 860px) {
+    .work {
+      padding: 7rem 1.25rem 4rem;
+    }
+
+    .work-card {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

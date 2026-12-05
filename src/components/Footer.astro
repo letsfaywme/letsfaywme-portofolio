@@ -1,0 +1,93 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer-root">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">Lets<span>Fay</span>wme</div>
+      <div class="footer-tag">Crafted with precision &amp; passion.</div>
+    </div>
+    <div class="footer-copy">© {year} — All rights reserved.</div>
+    <a href="#home" class="footer-back">↑ Back to top</a>
+  </div>
+</footer>
+
+<style>
+  .footer-root {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem;
+    background: var(--night);
+  }
+
+  .footer-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .footer-logo {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--text-muted);
+  }
+
+  .footer-logo span {
+    color: var(--accent);
+  }
+
+  .footer-tag {
+    font-size: 0.78rem;
+    color: var(--text-sub);
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--text-sub);
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    transition: all 0.3s var(--ease);
+  }
+
+  .footer-back:hover {
+    color: var(--accent);
+    border-color: var(--border-warm);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 700px) {
+    .footer-inner {
+      justify-content: center;
+      text-align: center;
+    }
+
+    .footer-root {
+      padding: 2.5rem 1.5rem;
+    }
+  }
+</style>

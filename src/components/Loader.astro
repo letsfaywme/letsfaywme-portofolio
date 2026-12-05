@@ -1,0 +1,96 @@
+---
+const NAME = "Fayakun";
+---
+
+<div class="loader" data-loader aria-hidden="true">
+  <div class="loader-word">
+    {
+      [...NAME].map((char, index) => (
+        <span style={`--i:${index}`}>{char}</span>
+      ))
+    }
+  </div>
+
+  <div class="loader-track">
+    <div class="loader-bar loader-bar-anim"></div>
+  </div>
+
+  <p class="loader-status">Loading</p>
+</div>
+
+<style>
+  .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.25rem;
+    background: var(--night);
+    transition:
+      opacity 0.9s var(--ease),
+      transform 0.9s var(--ease),
+      filter 0.9s var(--ease),
+      visibility 0.9s;
+  }
+
+  .loader[data-state="done"] {
+    opacity: 0;
+    transform: scale(1.04);
+    filter: blur(8px);
+    visibility: hidden;
+  }
+
+  .loader[hidden] {
+    display: none;
+  }
+
+  .loader-word {
+    display: flex;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: var(--text);
+  }
+
+  .loader-word span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(110%);
+    animation: loaderChar 0.7s var(--ease) forwards;
+    animation-delay: calc(0.1s + var(--i) * 0.05s);
+  }
+
+  @keyframes loaderChar {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .loader-track {
+    width: 180px;
+    height: 1px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .loader-bar {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--brass));
+  }
+
+  .loader-status {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-sub);
+  }
+</style>

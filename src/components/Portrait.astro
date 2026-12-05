@@ -1,0 +1,213 @@
+---
+import fs from "node:fs";
+import { STATS } from "@/data/site";
+
+const cutout = new URL("../../public/portrait.png", import.meta.url);
+const hasCutout = fs.existsSync(cutout);
+---
+
+<div class="hero-portrait" data-empty={hasCutout ? undefined : "1"}>
+  {
+    hasCutout && (
+      <img
+        src="/portrait.png"
+        alt="Fayakun"
+        width="900"
+        height="1200"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    )
+  }
+
+  <div class="hero-ability" data-ability>
+    <button type="button" class="ability-toggle" aria-expanded="false" data-ability-toggle>
+      <span class="ability-dot" aria-hidden="true"></span>
+      My ability card
+    </button>
+
+    <ul class="ability-list">
+      {
+        STATS.map((stat) => (
+          <li>
+            <span class="ability-num">
+              <span data-counter data-value={stat.num} data-duration="1.6">
+                {stat.num}
+              </span>
+              <span class="ability-suffix">{stat.suffix}</span>
+            </span>
+            <span class="ability-label">{stat.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  .hero-portrait {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 420px;
+  }
+
+  /* No cut-out supplied: put the ability card in flow so nothing floats in
+     empty space and nothing gets clipped on small screens. */
+  .hero-portrait[data-empty="1"] {
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-portrait[data-empty="1"] .hero-ability {
+    position: static;
+  }
+
+  .hero-portrait[data-empty="1"] .ability-list {
+    left: 50%;
+    right: auto;
+    bottom: calc(100% + 0.75rem);
+    transform: translate(-50%, 8px);
+  }
+
+  .hero-portrait[data-empty="1"] .hero-ability.is-open .ability-list {
+    transform: translate(-50%, 0);
+  }
+
+  .hero-portrait img {
+    width: min(420px, 100%);
+    height: auto;
+    filter: drop-shadow(0 30px 60px rgba(20, 20, 15, 0.18));
+    outline: 2px solid var(--paper);
+  }
+
+  .hero-ability {
+    position: absolute;
+    right: 0;
+    bottom: 1.5rem;
+    z-index: 2;
+  }
+
+  .ability-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1.15rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--paper);
+    background: var(--ink);
+    border: 0;
+    border-radius: 99px;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(20, 20, 15, 0.22);
+    transition: transform var(--dur-fast) var(--ease);
+  }
+
+  .ability-toggle:hover {
+    transform: translateY(-2px);
+  }
+
+  .ability-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brass);
+    animation: pulse 2.4s ease infinite;
+  }
+
+  .ability-list {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.75rem);
+    display: grid;
+    gap: 0.9rem;
+    min-width: 240px;
+    padding: 1.25rem 1.35rem;
+    background: var(--night);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--rule-dark);
+    box-shadow: 0 24px 60px rgba(20, 20, 15, 0.28);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+      opacity var(--dur) var(--ease),
+      transform var(--dur) var(--ease),
+      visibility var(--dur);
+  }
+
+  .hero-ability.is-open .ability-list {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .ability-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .ability-num {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: var(--font-mono);
+    font-size: 1.45rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--chalk);
+    letter-spacing: -0.03em;
+  }
+
+  .ability-suffix {
+    color: var(--brass);
+  }
+
+  .ability-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--chalk-soft);
+    text-align: right;
+  }
+
+  @media (max-width: 980px) {
+    .hero-portrait {
+      min-height: 0;
+    }
+
+    .hero-ability {
+      position: static;
+      transform: none;
+    }
+
+    .ability-list {
+      right: auto;
+      left: 0;
+      bottom: calc(100% + 0.75rem);
+      transform: translateY(8px);
+    }
+
+    .hero-ability.is-open .ability-list {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-ability]");
+  const toggle = root?.querySelector<HTMLButtonElement>("[data-ability-toggle]");
+
+  toggle?.addEventListener("click", () => {
+    const open = root!.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+</script>

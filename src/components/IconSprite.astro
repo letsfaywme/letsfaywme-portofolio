@@ -1,0 +1,18 @@
+---
+import { ICONS } from "@/data/icons";
+
+const entries = Object.entries(ICONS);
+---
+
+<svg
+  aria-hidden="true"
+  width="0"
+  height="0"
+  style="position:absolute;overflow:hidden"
+>
+  {
+    entries.map(([name, icon]) => (
+      <symbol id={`i-${name}`} viewBox={icon.viewBox} set:html={icon.body} />
+    ))
+  }
+</svg>

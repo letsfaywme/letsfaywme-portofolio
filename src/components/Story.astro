@@ -1,0 +1,266 @@
+---
+import { SCHOOLS, EXPERIENCES } from "@/data/site";
+
+type Entry = {
+  year: string;
+  period: string;
+  role: string;
+  org: string;
+  body: string[];
+};
+
+const schoolEntries: Entry[] = SCHOOLS.map((school) => ({
+  year: (school.period.match(/\d{4}/) ?? ["—"])[0],
+  period: school.period,
+  role: school.major ?? "Student",
+  org: school.school,
+  body: school.achievements.map((a) => a.text),
+}));
+
+const workEntries: Entry[] = EXPERIENCES.map((exp) => ({
+  year: exp.period,
+  period: exp.period,
+  role: exp.role,
+  org: exp.company,
+  body: [exp.description],
+}));
+
+const entries = [...schoolEntries, ...workEntries];
+const last = entries[entries.length - 1];
+---
+
+<section id="story" class="story" data-story aria-labelledby="story-heading">
+  <div class="story-inner">
+    <div class="story-left">
+      <p class="story-eyebrow">• My story</p>
+      <h2 class="story-heading" id="story-heading">Let's go back in time.</h2>
+
+      <p class="story-year" data-story-year>{last.year}</p>
+      <p class="story-period" data-story-period>{last.period}</p>
+
+      <div class="story-count-row">
+        <span class="story-count" data-story-count>
+          {String(entries.length).padStart(2, "0")} / {String(entries.length).padStart(2, "0")}
+        </span>
+        <span class="story-progress" aria-hidden="true">
+          <span class="story-progress-fill" data-story-progress style="width:100%"></span>
+        </span>
+      </div>
+    </div>
+
+    <ol class="story-rail">
+      <span class="story-dot" data-story-dot aria-hidden="true"></span>
+      {
+        entries.map((entry) => (
+          <li
+            class="story-entry"
+            data-story-entry
+            data-year={entry.year}
+            data-period={entry.period}
+          >
+            <span class="story-entry-year">{entry.year}</span>
+            <span class="story-entry-role">{entry.role}</span>
+            <span class="story-entry-company">{entry.org}</span>
+            <ul class="story-entry-body">
+              {entry.body.map((line) => (
+                <li>{line}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .story {
+    background: var(--night);
+    color: var(--chalk);
+    padding: 4rem 2.5rem 8rem;
+  }
+
+  .story-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .story-left {
+    position: sticky;
+    top: 12vh;
+    align-self: start;
+  }
+
+  .story-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 1.25rem;
+  }
+
+  .story-heading {
+    font-size: var(--fs-h2);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    margin-bottom: 2.5rem;
+  }
+
+  .story-year {
+    font-size: var(--fs-display);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    color: var(--brass);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .story-period {
+    margin-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--chalk-soft);
+  }
+
+  .story-count-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .story-count {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--chalk-soft);
+    white-space: nowrap;
+  }
+
+  .story-progress {
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    height: 1px;
+    background: var(--rule-dark);
+  }
+
+  .story-progress-fill {
+    display: block;
+    height: 100%;
+    background: var(--brass);
+    transition: width var(--dur) var(--ease);
+  }
+
+  .story-rail {
+    position: relative;
+    padding-left: 2rem;
+    border-left: 1px solid var(--rule-dark);
+  }
+
+  .story-dot {
+    position: absolute;
+    top: 0;
+    left: -5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--brass);
+    transition: transform var(--dur) var(--ease);
+    pointer-events: none;
+  }
+
+  .story-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--rule-dark);
+    opacity: 0.45;
+    transition: opacity var(--dur) var(--ease);
+  }
+
+  .story-entry:last-child {
+    border-bottom: 0;
+  }
+
+  .story-entry[data-active="1"] {
+    opacity: 1;
+  }
+
+  .story-entry-year {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+
+  .story-entry-role {
+    font-size: var(--fs-h3);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--chalk);
+  }
+
+  .story-entry-company {
+    font-size: var(--fs-small);
+    color: var(--chalk-soft);
+  }
+
+  .story-entry-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: 0.6rem;
+    font-size: var(--fs-small);
+    line-height: 1.6;
+    color: var(--chalk-soft);
+  }
+
+  .story-entry-body li {
+    padding-left: 0.9rem;
+    position: relative;
+  }
+
+  .story-entry-body li::before {
+    content: "";
+    position: absolute;
+    top: 0.6em;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--brass);
+    opacity: 0.6;
+  }
+
+  @media (max-width: 900px) {
+    .story-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .story-left {
+      position: static;
+    }
+
+    .story {
+      padding: 3rem 1.25rem 6rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .story-dot,
+    .story-progress-fill,
+    .story-entry {
+      transition: none;
+    }
+  }
+</style>

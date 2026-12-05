@@ -1,0 +1,771 @@
+---
+import { Picture } from "astro:assets";
+import { ACHIEVEMENTS, CERTIFICATES } from "@/data/site";
+
+const fallbackCert = CERTIFICATES.find((cert) => cert.image);
+const defaultImage = fallbackCert?.image;
+---
+
+<section id="certificates" class="section-container">
+  <div class="section-wrap">
+    <div class="section-index">07 / Credentials</div>
+
+    <div class="section-header">
+      <div>
+        <div class="section-label" data-reveal>Credentials</div>
+        <h2 class="section-heading" data-reveal style="--d:100ms">
+          Certificates &amp; <em>achievements</em>.
+        </h2>
+      </div>
+      <p class="section-intro" style="margin-bottom:0" data-reveal>
+        From continuous learning to award-winning projects — milestones earned by
+        putting ideas into practice.
+      </p>
+    </div>
+
+    <section class="achievements" aria-labelledby="achievements-heading" data-certificates>
+      <h3 id="achievements-heading" class="credentials-subheading">
+        Current Achievements
+      </h3>
+
+      <div
+        class="voyage-slider"
+        tabindex="0"
+        aria-roledescription="carousel"
+        aria-label="Current Achievements Slider"
+      >
+        <div class="voyage-bg" aria-hidden="true">
+          {
+            ACHIEVEMENTS.map((achievement, index) => (
+              <Picture
+                src={achievement.image}
+                alt=""
+                formats={["avif", "webp"]}
+                fallbackFormat="jpeg"
+                widths={[640]}
+                sizes="100vw"
+                class="voyage-bg-img"
+                data-bg-index={index}
+              />
+            ))
+          }
+        </div>
+
+        <button
+          type="button"
+          class="voyage-btn voyage-btn--prev"
+          aria-label="Previous achievement"
+          data-cert-prev
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+        </button>
+
+        <div class="voyage-viewport">
+          <div class="voyage-stage">
+            {
+              ACHIEVEMENTS.map((achievement, index) => (
+                <article
+                  class="voyage-card"
+                  data-cert-card
+                  data-index={index}
+                  data-medal={achievement.medal}
+                  data-slot="hidden"
+                  lang="id"
+                  aria-labelledby={`achievement-${index}`}
+                >
+                  <div class="voyage-card-media">
+                    <Picture
+                      src={achievement.image}
+                      alt={achievement.imageAlt}
+                      formats={["avif", "webp"]}
+                      fallbackFormat="jpeg"
+                      widths={[320, 640]}
+                      sizes="(max-width: 640px) 290px, 370px"
+                      class="voyage-card-img"
+                    />
+                  </div>
+
+                  <div class="achievement-top">
+                    <div class="achievement-award">
+                      <span class="achievement-medal" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M8 3h8v5a4 4 0 0 1-8 0V3ZM8 5H5v2a4 4 0 0 0 4 4m7-6h3v2a4 4 0 0 1-4 4M12 12v5m-4 4h8m-6-4h4v4h-4z"></path>
+                        </svg>
+                      </span>
+                      <span class="achievement-rank">Juara {achievement.rank}</span>
+                    </div>
+                    <time class="achievement-year" datetime={achievement.year}>
+                      {achievement.year}
+                    </time>
+                  </div>
+
+                  <div class="voyage-card-body">
+                    <h4 id={`achievement-${index}`} class="achievement-project">
+                      {achievement.project}
+                    </h4>
+                    <p class="achievement-description">{achievement.description}</p>
+                    <div class="achievement-details">
+                      <p class="achievement-competition">{achievement.competition}</p>
+                      <div class="achievement-scope">{achievement.scope}</div>
+                    </div>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="voyage-btn voyage-btn--next"
+          aria-label="Next achievement"
+          data-cert-next
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+
+        <div class="voyage-controls">
+          <div class="voyage-dots">
+            {
+              ACHIEVEMENTS.map((achievement) => (
+                <button
+                  type="button"
+                  class="voyage-dot"
+                  data-cert-dot
+                  aria-label={`Go to ${achievement.project}`}
+                />
+              ))
+            }
+          </div>
+          <span class="voyage-counter" data-cert-count>01 / 02</span>
+        </div>
+      </div>
+    </section>
+
+    <h3 class="credentials-subheading">Certificates &amp; Learning</h3>
+
+    <div class="certs-grid">
+      {
+        CERTIFICATES.map((cert, index) => (
+          <a
+            href={cert.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cert-card"
+            data-reveal
+            style={`--d:${index * 45}ms`}
+          >
+            <div class="cert-preview">
+              <div class="cert-paper">
+                <div class="cert-paper-stripe" />
+                <Picture
+                  src={cert.image ?? defaultImage!}
+                  alt={`${cert.issuer} certificate`}
+                  formats={["avif", "webp"]}
+                  fallbackFormat="png"
+                  widths={[240, 480]}
+                  sizes="(max-width: 540px) 160px, 240px"
+                  class="cert-paper-img"
+                />
+              </div>
+              <div class="cert-arrow">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M7 17L17 7M9 7h8v8"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="cert-body">
+              <div class="cert-issuer">{cert.issuer}</div>
+              <div class="cert-name">{cert.name}</div>
+              <div class="cert-date">{cert.date}</div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .achievements {
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .credentials-subheading {
+    font-family: var(--font-sans);
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.025em;
+    margin: 0 0 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .credentials-subheading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .voyage-slider {
+    position: relative;
+    border-radius: var(--r-xl);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    overflow: hidden;
+    padding: clamp(2rem, 4vw, 3.25rem) clamp(1rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2rem);
+    outline: none;
+  }
+
+  .voyage-slider:focus-visible {
+    border-color: var(--accent);
+  }
+
+  .voyage-bg {
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .voyage-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(42px) saturate(1.25) brightness(0.35);
+    transform: scale(1.15);
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
+  }
+
+  .voyage-bg-img[data-active="1"] {
+    opacity: 0.85;
+  }
+
+  .voyage-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, transparent 15%, var(--charcoal) 85%);
+    opacity: 0.78;
+  }
+
+  .voyage-viewport {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(390px, 46vw, 470px);
+    perspective: 1100px;
+  }
+
+  .voyage-stage {
+    position: relative;
+    width: min(370px, 76vw);
+    height: clamp(380px, 44vw, 455px);
+    transform-style: preserve-3d;
+  }
+
+  .voyage-card {
+    --medal: #dca574;
+    --medal-dark: #714522;
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r-lg);
+    border: 1px solid rgba(237, 234, 225, 0.14);
+    border-top: 2px solid var(--medal);
+    background: #141210;
+    color: #f2ece3;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+    transform-style: preserve-3d;
+    transition:
+      transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    user-select: none;
+  }
+
+  .voyage-card[data-medal="silver"] {
+    --medal: #c3cedb;
+    --medal-dark: #4a5b70;
+  }
+
+  .voyage-card[data-slot="current"] {
+    transform: translate3d(0, 0, 0) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(1.04);
+    z-index: 4;
+    opacity: 1;
+    filter: brightness(1);
+  }
+
+  .voyage-card[data-slot="prev"] {
+    transform: translate3d(-68%, 0, -150px) rotateY(32deg) scale(0.84);
+    z-index: 2;
+    opacity: 0.82;
+    filter: brightness(0.55);
+    cursor: pointer;
+  }
+
+  .voyage-card[data-slot="next"] {
+    transform: translate3d(68%, 0, -150px) rotateY(-32deg) scale(0.84);
+    z-index: 2;
+    opacity: 0.82;
+    filter: brightness(0.55);
+    cursor: pointer;
+  }
+
+  .voyage-card[data-slot="hidden"] {
+    transform: translate3d(0, 0, -260px) scale(0.72);
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .voyage-card-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .voyage-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease);
+  }
+
+  .voyage-card[data-slot="current"]:hover .voyage-card-img {
+    transform: scale(1.05);
+  }
+
+  .voyage-card-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(11, 10, 8, 0.58) 0%,
+      rgba(11, 10, 8, 0.18) 38%,
+      rgba(11, 10, 8, 0.88) 78%,
+      rgba(11, 10, 8, 0.97) 100%
+    );
+  }
+
+  .achievement-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .achievement-award {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .achievement-medal {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--medal);
+    background: linear-gradient(135deg, #fff3df, var(--medal) 45%, var(--medal-dark));
+    color: #211c18;
+    box-shadow:
+      inset 0 0 0 3px var(--medal-dark),
+      inset 0 0 0 4px var(--medal);
+  }
+
+  .achievement-rank {
+    color: #f2ece3;
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+
+  .achievement-year {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: rgba(242, 236, 227, 0.78);
+    padding: 0.35rem 0.7rem;
+    border: 1px solid rgba(242, 236, 227, 0.2);
+    background: rgba(11, 10, 8, 0.45);
+    backdrop-filter: blur(8px);
+    border-radius: 100px;
+  }
+
+  .voyage-card-body {
+    position: relative;
+    z-index: 1;
+    transform: translateZ(24px);
+  }
+
+  .achievement-project {
+    font-family: var(--font-sans);
+    font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: #f2ece3;
+    margin: 0 0 0.45rem;
+  }
+
+  .achievement-description {
+    color: rgba(242, 236, 227, 0.76);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0 0 1rem;
+  }
+
+  .achievement-details {
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(242, 236, 227, 0.14);
+  }
+
+  .achievement-competition {
+    color: #f2ece3;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    margin: 0 0 0.5rem;
+  }
+
+  .achievement-scope {
+    color: rgba(242, 236, 227, 0.7);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .achievement-scope::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--medal);
+  }
+
+  .voyage-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 6;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(242, 236, 227, 0.22);
+    background: rgba(11, 10, 8, 0.65);
+    backdrop-filter: blur(10px);
+    color: #f2ece3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+      background 0.3s var(--ease),
+      border-color 0.3s var(--ease),
+      transform 0.3s var(--ease);
+  }
+
+  .voyage-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-50%) scale(1.08);
+  }
+
+  .voyage-btn--prev {
+    left: clamp(0.5rem, 2vw, 1.5rem);
+  }
+
+  .voyage-btn--next {
+    right: clamp(0.5rem, 2vw, 1.5rem);
+  }
+
+  .voyage-controls {
+    position: relative;
+    z-index: 2;
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .voyage-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .voyage-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    border: none;
+    padding: 0;
+    background: var(--border-warm);
+    opacity: 0.5;
+    cursor: pointer;
+    transition:
+      width 0.35s var(--ease),
+      opacity 0.35s var(--ease),
+      background 0.35s var(--ease);
+  }
+
+  .voyage-dot[aria-current="true"] {
+    width: 26px;
+    opacity: 1;
+    background: var(--accent);
+  }
+
+  .voyage-counter {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-sub);
+    letter-spacing: 0.08em;
+  }
+
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    gap: 1.25rem;
+  }
+
+  .cert-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    transition:
+      transform 0.5s var(--ease),
+      border-color 0.5s var(--ease),
+      box-shadow 0.5s var(--ease);
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+  }
+
+  .cert-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-warm);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+  }
+
+  .cert-preview {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(180, 85, 43, 0.12), transparent 60%),
+      linear-gradient(180deg, var(--surface-2) 0%, var(--charcoal) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .cert-preview::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: 0.5;
+    transition: opacity 0.5s var(--ease);
+  }
+
+  .cert-card:hover .cert-preview::before {
+    opacity: 0.8;
+  }
+
+  .cert-paper {
+    position: relative;
+    z-index: 1;
+    width: 78%;
+    max-width: 240px;
+    aspect-ratio: 1158 / 846;
+    background: #fff;
+    border-radius: 10px;
+    padding: 12% 10%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.35),
+      0 0 0 1px rgba(0, 0, 0, 0.04);
+    transition:
+      transform 0.6s var(--ease),
+      box-shadow 0.6s var(--ease);
+  }
+
+  .cert-card:hover .cert-paper {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow:
+      0 18px 44px rgba(180, 85, 43, 0.28),
+      0 0 0 1px rgba(0, 0, 0, 0.04);
+  }
+
+  .cert-paper-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .cert-paper-stripe {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--brass));
+    border-radius: 10px 10px 0 0;
+  }
+
+  .cert-arrow {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--scrim);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    transition:
+      color 0.3s var(--ease),
+      background 0.4s var(--ease),
+      transform 0.4s var(--ease);
+    z-index: 2;
+  }
+
+  .cert-card:hover .cert-arrow {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    transform: rotate(45deg) scale(1.05);
+  }
+
+  .cert-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .cert-issuer {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .cert-name {
+    font-family: var(--font-sans);
+    font-size: 1.02rem;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    margin-bottom: 0.5rem;
+    transition: color 0.3s var(--ease);
+  }
+
+  .cert-card:hover .cert-name {
+    color: var(--orange-light);
+  }
+
+  .cert-date {
+    font-size: 0.78rem;
+    color: var(--text-sub);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+  }
+
+  .cert-date::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.5;
+  }
+
+  @media (max-width: 640px) {
+    .voyage-stage {
+      width: min(290px, 78vw);
+      height: 390px;
+    }
+
+    .voyage-card[data-slot="prev"] {
+      transform: translate3d(-44%, 0, -140px) rotateY(24deg) scale(0.8);
+    }
+
+    .voyage-card[data-slot="next"] {
+      transform: translate3d(44%, 0, -140px) rotateY(-24deg) scale(0.8);
+    }
+
+    .voyage-btn {
+      width: 38px;
+      height: 38px;
+    }
+
+    .certs-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .cert-body {
+      padding: 1.2rem;
+    }
+
+    .cert-name {
+      font-size: 0.92rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .certs-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .voyage-card,
+    .voyage-bg-img,
+    .voyage-card-img {
+      transition: none !important;
+    }
+  }
+</style>

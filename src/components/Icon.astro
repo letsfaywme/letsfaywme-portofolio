@@ -1,0 +1,24 @@
+---
+import { ICONS, type IconName } from "@/data/icons";
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 16, class: className } = Astro.props;
+
+if (!(name in ICONS)) {
+  throw new Error(`Unknown icon: ${name}`);
+}
+---
+
+<svg
+  width={size}
+  height={size}
+  class={className}
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+><use href={`#i-${name}`}></use></svg>
